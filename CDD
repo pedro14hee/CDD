@@ -1,0 +1,128 @@
+turma = ('André', 'Fernanda', 'Luiz')
+
+nome = input("Digite o nome do aluno: ")
+
+if nome in turma:
+    print("Aluno encontrado na turma.")
+else:
+    print("Aluno não está na turma.")
+
+___________________________________________________________
+
+# primeiros 10 números de Fibonacci
+a, b = 0, 1
+
+for i in range(10):
+    print(a)
+    a, b = b, a + b
+
+___________________________________________________________
+
+
+notas = [6.3, 7.5, 9.2, 5.1, 6.8]
+
+# média das notas
+media = sum(notas) / len(notas)
+print(f"Média: {media:.2f}")
+
+# quantidade de notas acima de 6
+acima_de_6 = 0
+for n in notas:
+    if n > 6:
+        acima_de_6 += 1
+
+print(f"Quantidade de notas acima de 6: {acima_de_6}")
+
+
+__________________________________________________________
+
+
+import random
+
+opcoes = ["pedra", "papel", "tesoura"]
+
+usuario_vitorias = 0
+maquina_vitorias = 0
+empates = 0
+
+while True:
+    usuario = input("Escolha (pedra, papel, tesoura) ou 'sair': ").lower()
+
+    if usuario == "sair":
+        break
+
+    if usuario not in opcoes:
+        print("Opção inválida.")
+        continue
+
+    maquina = random.choice(opcoes)
+    print(f"Máquina escolheu: {maquina}")
+
+    if usuario == maquina:
+        print("Empate!")
+        empates += 1
+    elif (usuario == "pedra" and maquina == "tesoura") or \
+         (usuario == "papel" and maquina == "pedra") or \
+         (usuario == "tesoura" and maquina == "papel"):
+        print("Você venceu!")
+        usuario_vitorias += 1
+    else:
+        print("Máquina venceu!")
+        maquina_vitorias += 1
+
+print("\nResultado final:")
+print(f"Vitórias do usuário: {usuario_vitorias}")
+print(f"Vitórias da máquina: {maquina_vitorias}")
+print(f"Empates: {empates}")
+
+________________________________________________________________________
+
+biblioteca = []
+
+while True:
+    print("\n1 - Adicionar livro")
+    print("2 - Listar livros")
+    print("3 - Buscar por título")
+    print("4 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        titulo = input("Título: ")
+        autor = input("Autor: ")
+        ano = input("Ano: ")
+
+        livro = [titulo, autor, ano]
+        biblioteca.append(livro)
+        print("Livro adicionado com sucesso.")
+
+    elif opcao == "2":
+        if not biblioteca:
+            print("Nenhum livro cadastrado.")
+        else:
+            for i, livro in enumerate(biblioteca, start=1):
+                print(f"{i}. Título: {livro[0]}, Autor: {livro[1]}, Ano: {livro[2]}")
+
+    elif opcao == "3":
+        busca = input("Digite o título para busca: ").lower()
+        encontrados = []
+
+        for livro in biblioteca:
+            if busca in livro[0].lower():
+                encontrados.append(livro)
+
+        if encontrados:
+            for livro in encontrados:
+                print(f"Título: {livro[0]}, Autor: {livro[1]}, Ano: {livro[2]}")
+        else:
+            print("Livro não encontrado.")
+
+    elif opcao == "4":
+        print("Encerrando o programa.")
+        break
+
+    else:
+        print("Opção inválida.")
+        
+
+
